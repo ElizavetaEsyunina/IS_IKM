@@ -57,7 +57,7 @@ def predict_churn(gender, SeniorCitizen, Partner, Dependents, tenure, PhoneServi
                 input_df[col] = -1
 
     # Масштабируем числовые признаки
-    numeric_cols = ['SeniorCitizen', 'tenure', 'MonthlyCharges', 'TotalCharges']
+    numeric_cols = ['tenure', 'MonthlyCharges', 'TotalCharges']
     input_df[numeric_cols] = scaler.transform(input_df[numeric_cols])
 
     # Убеждаемся, что порядок колонок совпадает с обучением
@@ -68,7 +68,7 @@ def predict_churn(gender, SeniorCitizen, Partner, Dependents, tenure, PhoneServi
     probability = model.predict_proba(input_df)[0][1]  # вероятность оттока
 
     # Возвращаем результат
-    if prediction == 1:
+    if prediction == 1 or probability > 0.5:
         return f"Клиент, скорее всего, УЙДЁТ (вероятность оттока: {probability:.2f})"
     else:
         return f"Клиент, скорее всего, ОСТАНЕТСЯ (вероятность оттока: {probability:.2f})"

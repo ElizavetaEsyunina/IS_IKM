@@ -50,7 +50,7 @@ print("\nДанные после кодирования:")
 print(X.head())
 
 # Масштабирование числовых признаков
-numeric_cols = ['SeniorCitizen', 'tenure', 'MonthlyCharges', 'TotalCharges']
+numeric_cols = ['tenure', 'MonthlyCharges', 'TotalCharges']
 scaler = StandardScaler()
 # Стандартизация: вычитаем среднее и делим на стандартное отклонение
 X[numeric_cols] = scaler.fit_transform(X[numeric_cols])
