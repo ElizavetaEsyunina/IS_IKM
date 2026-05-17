@@ -91,8 +91,6 @@ def test_app_import():
 
 # Запускаем тесты
 if __name__ == "__main__":
-    # Убедимся, что мы в корне проекта
-    os.chdir(os.path.dirname(os.path.abspath(__file__)) + '/..')
     test_model_prediction()
     test_prediction_format()
     test_app_import()
